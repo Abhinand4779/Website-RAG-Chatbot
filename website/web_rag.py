@@ -21,7 +21,7 @@ url = "https://novoxedtechllp.com"
 loader = WebBaseLoader(url)
 documents = loader.load()
 
-print(f"✅ Loaded {len(documents)} web documents")
+print(f"✅ Successfully Loaded {len(documents)} web documents")
 
 #SPLIT TEXT
 splitter = RecursiveCharacterTextSplitter(
@@ -31,7 +31,7 @@ splitter = RecursiveCharacterTextSplitter(
 
 docs = splitter.split_documents(documents)
 
-print(f"✅ Created {len(docs)} chunks")
+print(f"✅ Successfully Created {len(docs)} chunks")
 
 #EMBEDDINGS (LOCAL)
 embeddings = HuggingFaceEmbeddings(
@@ -39,8 +39,7 @@ embeddings = HuggingFaceEmbeddings(
 )
 
 
-#VECTOR DATABASE
-
+#VECTOR DATABASE ENTRY
 vectorstore = FAISS.from_documents(docs, embeddings)
 retriever = vectorstore.as_retriever()
 
